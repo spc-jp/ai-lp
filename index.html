@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 編集ポイント: SEO設定 -->
+    <title>AI活用のやさしい教科書＆実務テンプレ｜YoshiBon / Smile Plus Consulting</title>
+    <meta name="description" content="AI活用の「わかる」と「できる」を最速で。中小企業・士業のための実例ノウハウ(note)と即実践テンプレート(BASE)をご提供します。">
+    <!-- OGP設定（SNSシェア用） -->
+    <meta property="og:title" content="AI活用のやさしい教科書＆実務テンプレ">
+    <meta property="og:description" content="実例とテンプレで、AIを「なんとなく」から「実務の武器」へ。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://note.com/_yoshibon"><!-- 仮URL -->
+    <meta property="og:image" content=""><!-- 必要であれば画像のURLを指定 -->
+
+    <style>
+        /* --- 基本設定 --- */
+        :root {
+            /* 配色設定 */
+            --color-primary: #225AD3;      /* メインの青 */
+            --color-secondary: #0179E8;    /* 明るい青 */
+            --color-accent: #FF9F1C;       /* アクセント（CVボタンの強調など） */
+            --color-text: #333333;         /* 基本テキスト */
+            --color-text-light: #666666;   /* 薄いテキスト */
+            --color-bg: #F8F9FA;           /* 全体の背景 */
+            --color-white: #FFFFFF;
+            --color-border: #E5E7EB;
+            
+            /* サイズ・余白 */
+            --spacing-xs: 8px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 40px;
+            --spacing-xl: 60px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --font-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* リセット & ベース */
+        *, *::before, *::after {
+            box-sizing: border_box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-base);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s;
+        }
+        
+        a:hover {
+            opacity: 0.8;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            background-color: #ddd; /* 読み込み前プレースホルダー色 */
+        }
+
+        /* --- ユーティリティ --- */
+        .container {
+            max-width: 800px; /* 読みやすさ重視の幅 */
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .text-center { text-align: center; }
+        .text-primary { color: var(--color-primary); }
+        .font-bold { font-weight: 700; }
+        .mb-sm { margin-bottom: var(--spacing-sm); }
+        .mb-md { margin-bottom: var(--spacing-md); }
+        .mb-lg { margin-bottom: var(--spacing-lg); }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            text-align: center;
+            margin-bottom: var(--spacing-md);
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-separator {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--color-text-light);
+            margin: var(--spacing-lg) 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .section-separator::before,
+        .section-separator::after {
+            content: "";
+            height: 1px;
+            background: #ddd;
+            width: 30px;
+        }
+
+        /* --- ボタンデザイン --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 50px;
+            padding: 14px 24px;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        /* Noteボタン（学ぶ） */
+        .btn-note {
+            background-color: var(--color-white);
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        /* BASEボタン（使う・買う） */
+        .btn-base {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+            margin-top: var(--spacing-md);
+        }
+
+        @media (min-width: 600px) {
+            .btn-group {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        /* --- ヘッダー（スティッキー） --- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 10px 0;
+            transition: transform 0.3s ease;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .logo {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            display: flex; /* 画像の配置調整用 */
+            align-items: center;
+        }
+
+        .header-btns {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            box-shadow: none;
+            width: auto;
+        }
+
+        /* --- ヒーローセクション --- */
+        .hero {
+            padding: var(--spacing-xl) 0 var(--spacing-lg);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F0F4FF 100%);
+            text-align: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: #E3F2FD;
+            color: var(--color-primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: var(--spacing-sm);
+            font-weight: bold;
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            line-height: 1.4;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text);
+        }
+        
+        .hero-title span {
+            background: linear-gradient(transparent 70%, #d4e5ff 70%);
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .trust-points {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: var(--spacing-md);
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .check-icon {
+            color: var(--color-secondary);
+            font-weight: bold;
+        }
+
+        /* --- こんな方へ --- */
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 600px) {
+            .target-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .target-card {
+            background: var(--color-white);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* --- 悩み解決 --- */
+        .problem-solution {
+            background-color: var(--color-white);
+            padding: var(--spacing-lg) 0;
+        }
+
+        .ps-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: var(--spacing-md);
+            background: #F8F9FA;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .ps-problem {
+            padding: 16px;
+            background: #EDF2F7;
+            color: #4A5568;
+            position: relative;
+        }
+        
+        .ps-problem::before {
+            content: "悩み";
+            display: inline-block;
+            font-size: 0.7rem;
+            background: #A0AEC0;
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+
+        .ps-solution {
+            padding: 16px;
+            background: #EBF8FF;
+            color: var(--color-primary);
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .ps-solution::before {
+            content: "解決";
+            display: inline-block;
+            font-size: 0.7rem;
+            background: var(--color-secondary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-right: 6px;
+        }
+
+        .ps-arrow {
+            text-align: center;
+            color: #CBD5E0;
+            font-size: 1.2rem;
+            line-height: 0.5;
+            padding: 4px;
+            background: #fff;
+        }
+
+        /* --- 比較表 --- */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .compare-table th, .compare-table td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .compare-table th {
+            background: #f0f4ff;
+            color: var(--color-primary);
+            font-size: 0.9rem;
+        }
+        
+        .col-base { background: #e6f0ff; }
+        .col-note { background: #fff; }
+
+        /* --- コンテンツ例 --- */
+        .content-cols {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        @media (min-width: 600px) {
+            .content-cols {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .content-box {
+            background: var(--color-white);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+        }
+
+        .content-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--color-border);
+            padding-bottom: 8px;
+        }
+        
+        .content-box.is-note h3 { border-color: #A0AEC0; }
+        .content-box.is-base h3 { border-color: var(--color-primary); color: var(--color-primary); }
+
+        .content-list li {
+            position: relative;
+            padding-left: 1.2em;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .content-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-secondary);
+            font-weight: bold;
+        }
+
+        /* --- 3ステップ --- */
+        .steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        @media (min-width: 600px) {
+            .steps {
+                flex-direction: row;
+            }
+        }
+
+        .step-item {
+            flex: 1;
+            background: var(--color-white);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            position: relative;
+            border: 1px solid var(--color-border);
+        }
+
+        .step-num {
+            background: var(--color-secondary);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        /* --- お客様の声 --- */
+        .voice-card {
+            background: var(--color-white);
+            padding: 20px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 16px;
+            position: relative;
+        }
+        
+        .voice-card::before {
+            content: "“";
+            font-size: 4rem;
+            color: #f0f0f0;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            font-family: serif;
+            z-index: 0;
+        }
+
+        .voice-text {
+            position: relative;
+            z-index: 1;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .voice-meta {
+            text-align: right;
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+        }
+
+        /* --- FAQ --- */
+        .faq-item {
+            background: var(--color-white);
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+        }
+
+        .faq-q {
+            padding: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+        }
+
+        .faq-q::after {
+            content: "+";
+            font-size: 1.2rem;
+            color: var(--color-primary);
+            transition: transform 0.3s;
+        }
+
+        .faq-item.active .faq-q::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: #F8F9FA;
+            color: #555;
+            padding: 0 16px;
+        }
+
+        .faq-item.active .faq-a {
+            padding: 16px;
+            border-top: 1px solid #eee;
+        }
+
+        /* --- フッター --- */
+        .footer {
+            background: #1a202c;
+            color: #fff;
+            padding: 40px 0 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .copyright {
+            color: #718096;
+            font-size: 0.8rem;
+        }
+
+        /* アクセシビリティ調整 */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo">
+                <img src="rogo.jpg" alt="YoshiBon" style="max-height: 40px; width: auto; background-color: transparent;">
+            </div>
+            <nav class="header-btns">
+                <a href="https://note.com/_yoshibon" target="_blank" rel="noopener" class="btn btn-note btn-sm" data-cta="note_header" aria-label="noteでノウハウを読む">note (読む)</a>
+                <a href="https://yoshibon.base.shop/" target="_blank" rel="noopener" class="btn btn-base btn-sm" data-cta="base_header" aria-label="BASEでテンプレートを見る">BASE (使う)</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ヒーローセクション -->
+        <section class="hero container">
+            <span class="hero-tag">中小企業・士業のためのAI活用</span>
+            <h1 class="hero-title">
+                AI、なんとなく使っていませんか？<br>
+                <span>実務で「本当に使える」</span><br>最短ルートがあります。
+            </h1>
+            <p class="hero-sub">
+                難しい専門用語は使いません。<br>
+                そのまま使える実例とテンプレで、<br>あなたの仕事を今日からアップデート。
+            </p>
+            
+            <div class="btn-group">
+                <a href="https://note.com/_yoshibon" target="_blank" rel="noopener" class="btn btn-note" data-cta="note_hero">
+                    🔰 ノウハウを学ぶ (note)
+                </a>
+                <a href="https://yoshibon.base.shop/" target="_blank" rel="noopener" class="btn btn-base" data-cta="base_hero">
+                    ⚡ テンプレを使う (BASE)
+                </a>
+            </div>
+
+            <div class="trust-points">
+                <span class="trust-item"><span class="check-icon">✓</span> 実例ベース</span>
+                <span class="trust-item"><span class="check-icon">✓</span> テンプレ付き</span>
+                <span class="trust-item"><span class="check-icon">✓</span> ビジネス特化</span>
+            </div>
+        </section>
+
+        <div class="section-separator">こんな方へ</div>
+
+        <!-- ターゲット -->
+        <section class="container mb-lg">
+            <div class="target-grid">
+                <div class="target-card">🤖 AIを導入したいが手順が不明</div>
+                <div class="target-card">🏢 現場がAIを使ってくれない経営者</div>
+                <div class="target-card">⚖️ 業務効率化したい士業の方</div>
+                <div class="target-card">⏳ 毎日ルーチンワークに追われている</div>
+                <div class="target-card">📝 プロンプトを作るのが面倒</div>
+                <div class="target-card">📈 正しいAIの知識をつけたい</div>
+            </div>
+        </section>
+
+        <!-- 悩み解決 -->
+        <section class="problem-solution">
+            <div class="container">
+                <h2 class="section-title">その悩み、シンプルに解決します</h2>
+                
+                <div class="ps-item">
+                    <div class="ps-problem">「本を読んでも、実際の仕事での使い方がイメージできない…」</div>
+                    <div class="ps-arrow">▼</div>
+                    <div class="ps-solution">実務のBefore/After実例付きだから、すぐ真似できる！</div>
+                </div>
+
+                <div class="ps-item">
+                    <div class="ps-problem">「プロンプト（指示文）を考えるのに時間がかかる…」</div>
+                    <div class="ps-arrow">▼</div>
+                    <div class="ps-solution">コピペOKのテンプレートがあるから、思考停止で使える！</div>
+                </div>
+
+                <div class="ps-item">
+                    <div class="ps-problem">「部下やチームへの教え方がわからない…」</div>
+                    <div class="ps-arrow">▼</div>
+                    <div class="ps-solution">「やさしい教科書」として、そのままチーム共有できる！</div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-separator">2つの入り口</div>
+
+        <!-- 比較（note vs BASE） -->
+        <section class="container mb-lg">
+            <h2 class="section-title">目的に合わせて選べます</h2>
+            <p class="text-center mb-md" style="font-size: 0.9rem;">知識をつけたいならnote、時間を買いたいならBASE。</p>
+
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th class="col-note" style="color:#666">note</th>
+                        <th class="col-base" style="color:var(--color-primary)">BASE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>目的</td>
+                        <td>じっくり学ぶ</td>
+                        <td class="col-base" style="font-weight:bold">即実践・時短</td>
+                    </tr>
+                    <tr>
+                        <td>内容</td>
+                        <td>AI活用ノウハウ<br>考え方・事例</td>
+                        <td class="col-base">実務特化プロンプト<br>テンプレート集</td>
+                    </tr>
+                    <tr>
+                        <td>おすすめ</td>
+                        <td>AI初心者〜中級者</td>
+                        <td class="col-base">経営者・実務担当者</td>
+                    </tr>
+                    <tr>
+                        <td>アクション</td>
+                        <td>読む・知る</td>
+                        <td class="col-base">コピペして使う</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- 中間CTA -->
+            <div class="btn-group">
+                <a href="https://note.com/_yoshibon" target="_blank" rel="noopener" class="btn btn-note" data-cta="note_middle">
+                    noteで記事を読む
+                </a>
+                <a href="https://yoshibon.base.shop/" target="_blank" rel="noopener" class="btn btn-base" data-cta="base_middle">
+                    BASEで時短する
+                </a>
+            </div>
+        </section>
+
+        <!-- コンテンツ例 -->
+        <section class="container mb-lg">
+            <div class="content-cols">
+                <!-- note側 -->
+                <div class="content-box is-note">
+                    <h3>📖 noteの記事テーマ例</h3>
+                    <ul class="content-list">
+                        <!-- 編集ポイント: 実際のnote記事に合わせて変更 -->
+                        <li>ChatGPTを新入社員研修で使う方法</li>
+                        <li>中小企業がAI導入で失敗する3つのパターン</li>
+                        <li>議事録作成をAIで自動化する完全ガイド</li>
+                        <li>士業のための機密情報管理とAI</li>
+                        <li>画像生成AIをチラシ作成に活かすコツ</li>
+                        <li>今日から使えるAI活用ロードマップ</li>
+                    </ul>
+                </div>
+                <!-- BASE側 -->
+                <div class="content-box is-base">
+                    <h3>⚡ BASEの販売テンプレ例</h3>
+                    <ul class="content-list">
+                        <!-- 編集ポイント: 実際のBASE商品に合わせて変更 -->
+                        <li>【コピペで完了】契約書チェック用プロンプト</li>
+                        <li>【営業向け】商談メール自動作成テンプレート</li>
+                        <li>【人事・採用】求人票作成AIパック</li>
+                        <li>【経理】仕訳・経費精算サポートAI指示書</li>
+                        <li>SNS投稿文・ハッシュタグ生成セット</li>
+                        <li>事業計画書ブラッシュアップ専用プロンプト</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 使い方3ステップ -->
+        <section class="container mb-lg">
+            <h2 class="section-title">使い方はとても簡単</h2>
+            <div class="steps">
+                <div class="step-item">
+                    <div class="step-num">1</div>
+                    <div class="font-bold mb-sm">読む・選ぶ</div>
+                    <p style="font-size:0.9rem;">noteで基礎知識を得るか、BASEで必要な業務のテンプレートを選びます。</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">2</div>
+                    <div class="font-bold mb-sm">試す・コピペする</div>
+                    <p style="font-size:0.9rem;">得た知識を試すか、テンプレートをAIにそのまま貼り付けます。</p>
+                </div>
+                <div class="step-item">
+                    <div class="step-num">3</div>
+                    <div class="font-bold mb-sm">整える</div>
+                    <p style="font-size:0.9rem;">出力結果を少し手直しするだけで、業務が完了。空いた時間を有効活用！</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-separator">お客様の声</div>
+
+        <!-- お客様の声 -->
+        <section class="container mb-lg">
+            <!-- 編集ポイント: 想定・実際の声に変更 -->
+            <div class="voice-card">
+                <p class="voice-text">「AIって難しそうと思っていましたが、テンプレート通りに入力するだけで、ブログ作成時間が3時間から30分に短縮されました。」</p>
+                <p class="voice-meta">30代 Web担当者</p>
+            </div>
+            <div class="voice-card">
+                <p class="voice-text">「士業の実務でどこまでAIを使っていいか悩んでいましたが、noteの解説がガイドラインになり安心して導入できました。」</p>
+                <p class="voice-meta">40代 行政書士</p>
+            </div>
+            <div class="voice-card">
+                <p class="voice-text">「従業員教育のために活用。『これ読んでおいて』とnoteのリンクを送るだけで、社内のAIリテラシーが上がりました。」</p>
+                <p class="voice-meta">50代 経営者</p>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="container mb-lg">
+            <h2 class="section-title">よくある質問</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-q">AIの専門知識がなくても使えますか？</div>
+                    <div class="faq-a">はい、問題ありません。専門用語を避けて解説しており、テンプレートはコピペだけで動作するように設計されています。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">有料版ChatGPTが必要ですか？</div>
+                    <div class="faq-a">基本的には無料版（GPT-3.5/4o mini）でも動作するものがほとんどですが、一部高度な分析などは有料版推奨の場合があります。各記事・商品ページで明記しています。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">スマホだけでも活用できますか？</div>
+                    <div class="faq-a">はい、ChatGPTなどのアプリがあれば、スマホからコピペして利用可能です。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">noteとBASE、どちらから見ればいいですか？</div>
+                    <div class="faq-a">まずは「note」で無料記事をいくつか読んでいただき、雰囲気を知っていただくのがおすすめです。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">法人での領収書発行は可能ですか？</div>
+                    <div class="faq-a">BASEでのご購入の場合、購入完了メールが領収書代わりとなります。また、BASEの仕様に従い発行可能です。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">返金対応はありますか？</div>
+                    <div class="faq-a">デジタルコンテンツの性質上、原則として返品・返金は承っておりませんが、万が一不具合があった場合はお問い合わせください。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">購入したテンプレは商用利用できますか？</div>
+                    <div class="faq-a">はい、ご自身の業務や自社の事業には自由にご利用いただけます。テンプレそのものの再配布・転売は禁止です。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q">サポートはありますか？</div>
+                    <div class="faq-a">導入支援や個別コンサルティングをご希望の場合は、別途Smile Plus Consultingまでお問い合わせください。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 最終CTA -->
+        <section class="container" style="padding-bottom: 60px;">
+            <div style="background: #EBF8FF; padding: 40px 20px; border-radius: 12px; text-align: center;">
+                <h2 class="mb-md" style="font-size: 1.5rem; color: var(--color-primary);">まずは、のぞいてみてください</h2>
+                <p class="mb-md">あなたの業務を楽にするヒントが、きっと見つかります。</p>
+                
+                <div class="btn-group">
+                    <a href="https://note.com/_yoshibon" target="_blank" rel="noopener" class="btn btn-note" data-cta="note_footer">
+                        noteでノウハウを見る
+                    </a>
+                    <a href="https://yoshibon.base.shop/" target="_blank" rel="noopener" class="btn btn-base" data-cta="base_footer">
+                        BASEでテンプレを見る
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">YoshiBon / Smile Plus Consulting</div>
+            <!-- SNSリンクが必要ならここに追記 -->
+            <p class="copyright">&copy; YoshiBon / Smile Plus Consulting. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- 簡易クリック計測 ---
+        // data-cta属性を持つ要素のクリックを監視
+        document.addEventListener('DOMContentLoaded', () => {
+            const ctaButtons = document.querySelectorAll('[data-cta]');
+            
+            ctaButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const label = btn.getAttribute('data-cta');
+                    const url = btn.getAttribute('href');
+                    
+                    // コンソールログ出力（GA4等のイベント送信に置換可能）
+                    console.log(`Click Tracked: [${label}] -> ${url}`);
+                    
+                    // ここにGoogle Analytics等のイベント送信コードを追加可能
+                    // gtag('event', 'click', { 'event_category': 'CTA', 'event_label': label });
+                });
+            });
+
+            // --- FAQアコーディオン ---
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const q = item.querySelector('.faq-q');
+                const a = item.querySelector('.faq-a');
+                
+                q.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('active');
+                    
+                    // 他を閉じる動き（任意：これがないと複数開ける）
+                    // faqItems.forEach(i => {
+                    //    i.classList.remove('active');
+                    //    i.querySelector('.faq-a').style.maxHeight = null;
+                    // });
+
+                    if (isOpen) {
+                        item.classList.remove('active');
+                        a.style.maxHeight = null;
+                    } else {
+                        item.classList.add('active');
+                        a.style.maxHeight = a.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
